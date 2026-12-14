@@ -1,0 +1,39 @@
+{
+  "name": "design-doc",
+  "title": "Design doc",
+  "description": "Proposal for a change to a system, written before building it: goals, design, alternatives, risks, rollout and open questions, for review by other engineers.",
+  "template": "design-doc.md",
+  "title_pattern": "^Design: .+",
+  "header": {
+    "fields": [
+      { "name": "Authors", "required": true },
+      { "name": "Reviewers", "required": true },
+      { "name": "Status", "required": true, "enum": ["Draft", "In review", "Accepted", "Rejected", "Implemented"] },
+      { "name": "Created", "required": true, "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "hint": "YYYY-MM-DD" },
+      { "name": "Last updated", "required": true, "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "hint": "YYYY-MM-DD" },
+      { "name": "Tracking ticket", "required": false }
+    ]
+  },
+  "sections": [
+    { "heading": "Summary", "required": true },
+    { "heading": "Background", "required": true },
+    { "heading": "Goals and non-goals", "required": true, "subsections": ["Goals", "Non-goals"] },
+    { "heading": "Proposed design", "required": true },
+    {
+      "heading": "Alternatives considered",
+      "required": true,
+      "table": { "columns": ["Option", "Pros", "Cons", "Why not chosen"], "min_rows": 1, "required_cells": ["Option", "Why not chosen"] }
+    },
+    {
+      "heading": "Risks",
+      "required": true,
+      "table": { "columns": ["Risk", "Likelihood", "Impact", "Mitigation"], "min_rows": 1, "required_cells": ["Risk", "Likelihood", "Impact", "Mitigation"] }
+    },
+    { "heading": "Rollout", "required": true },
+    { "heading": "Open questions", "required": true },
+    { "heading": "Appendix", "required": false }
+  ],
+  "checks": [
+    { "type": "not_before", "field": "Last updated", "reference": "Created" }
+  ]
+}

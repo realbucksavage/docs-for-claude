@@ -4,8 +4,9 @@
 Usage: snapshot.py <format> [pages]
 
 Validates formats/examples/<format>.md, renders it with render-themed-docs, and writes
-docs/formats/<format>.png at the repository root: the first `pages` pages (default 2)
+docs/formats/<format>.png (git-ignored) at the repository root: the first `pages` pages (default 2)
 side by side. Needs pandoc, a PDF engine (LibreOffice or typst) and PyMuPDF.
+Publish it to the assets branch with publish_snapshots.sh.
 """
 import subprocess
 import sys

@@ -1,7 +1,7 @@
 {
   "name": "docs-for-claude",
-  "description": "Writes documents in fixed formats such as incident reports, and converts markdown documents to themed .docx and PDF files using pandoc.",
-  "version": "0.3.0",
+  "description": "Writes documents in fixed formats (incident reports, ADRs, runbooks, design docs, release notes) and converts markdown documents to themed .docx and PDF files using pandoc.",
+  "version": "0.4.0",
   "author": {
     "name": "realbucksavage",
     "url": "https://github.com/realbucksavage"

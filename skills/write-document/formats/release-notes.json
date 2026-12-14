@@ -1,0 +1,26 @@
+{
+  "name": "release-notes",
+  "title": "Release notes",
+  "description": "Changes in one release of a product or service, for its users: highlights, new features, changes, fixes, known issues and upgrade steps.",
+  "template": "release-notes.md",
+  "title_pattern": "^.+ \\d+\\.\\d+\\.\\d+ release notes$",
+  "header": {
+    "fields": [
+      { "name": "Version", "required": true, "pattern": "^\\d+\\.\\d+\\.\\d+(-[0-9A-Za-z.-]+)?$", "hint": "semantic version, e.g. 2.4.0" },
+      { "name": "Release date", "required": true, "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "hint": "YYYY-MM-DD" },
+      { "name": "Release type", "required": true, "enum": ["Major", "Minor", "Patch", "Hotfix"] },
+      { "name": "Previous version", "required": true, "pattern": "^\\d+\\.\\d+\\.\\d+(-[0-9A-Za-z.-]+)?$", "hint": "semantic version" },
+      { "name": "Audience", "required": true, "enum": ["Customers", "Partners", "Internal"] }
+    ]
+  },
+  "sections": [
+    { "heading": "Highlights", "required": true },
+    { "heading": "New features", "required": true },
+    { "heading": "Changes", "required": true },
+    { "heading": "Fixes", "required": true },
+    { "heading": "Deprecations and removals", "required": false },
+    { "heading": "Known issues", "required": true },
+    { "heading": "Upgrade steps", "required": true }
+  ],
+  "checks": []
+}

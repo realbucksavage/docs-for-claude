@@ -39,15 +39,27 @@ The header table is the first pipe table between the title and the first `##` se
 | `table.columns` | Exact column names of the first table in the section |
 | `table.min_rows` | Minimum number of body rows |
 | `table.required_cells` | Columns that must not be empty or `—` in any row |
+| `ordered_list` | `true` if the section must contain numbered steps (`1.`) |
 
 ## `checks`
 
-Checks are implemented in `run_checks()` in `scripts/validate.py`. Add a new one there when a format needs it.
+A list of checks, implemented in `run_checks()` in `scripts/validate.py`. Each entry is an object, or the name of a fixed incident-report check.
+
+Objects take `type`, `field`, the type's own keys, and optional `"level": "warning"` (default: error). Dates are `YYYY-MM-DD` or `YYYY-MM-DD HH:MM TZ`.
+
+| `type` | Keys | Rule |
+|---|---|---|
+| `not_before` | `field`, `reference` | `field` is not earlier than `reference` (same timezone) |
+| `max_age_days` | `field`, `days` | `field` is at most `days` days before today |
+
+Named checks:
 
 | Name | Fields used | Rule |
 |---|---|---|
 | `detected_after_started` | Started, Detected | Detected is not earlier than Started (same timezone) |
 | `duration_matches` | Started, Resolved, Duration | Duration equals Resolved minus Started (same timezone) |
+
+Add a new check type to `run_checks()` when a format needs a rule these do not cover.
 
 ## Always checked
 
