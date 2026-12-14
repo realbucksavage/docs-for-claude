@@ -11,7 +11,7 @@ references/format-spec.md for the schema. Standard library only.
 import json
 import re
 import sys
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 
 FORMATS_DIR = Path(__file__).resolve().parent.parent / "formats"
@@ -173,6 +173,8 @@ def validate(spec, text):
         tspec = s.get("table")
         if tspec:
             check_table(s["heading"], tspec, body, errors)
+        if s.get("ordered_list") and not any(re.match(r"^\s*\d+[.)] ", l) for l in body):
+            errors.append(f"section '{s['heading']}': numbered steps (1. 2. 3.) not found")
 
     return errors, warnings
 
@@ -196,7 +198,28 @@ def check_table(section, tspec, body, errors):
                 errors.append(f"section '{section}': row {r} has no {col}")
 
 
+def parse_when(value):
+    """Parse 'YYYY-MM-DD' or 'YYYY-MM-DD HH:MM TZ' to (datetime, tz or None)."""
+    if re.match(r"^\d{4}-\d{2}-\d{2}$", value or ""):
+        return datetime.strptime(value, "%Y-%m-%d"), None
+    return parse_dt(value or "")
+
+
 def run_checks(checks, fields, errors, warnings):
+    for c in checks:
+        if not isinstance(c, dict):
+            continue
+        report = warnings if c.get("level") == "warning" else errors
+        value = fields.get(c["field"].lower(), "")
+        when, tz = parse_when(value)
+        if c["type"] == "not_before" and when:
+            ref, ref_tz = parse_when(fields.get(c["reference"].lower(), ""))
+            if ref and tz == ref_tz and when < ref:
+                report.append(f"header: '{c['field']}' is earlier than '{c['reference']}'")
+        elif c["type"] == "max_age_days" and when:
+            age = (date.today() - when.date()).days
+            if age > c["days"]:
+                report.append(f"header: '{c['field']}' is {age} days old; limit is {c['days']}")
     started, s_tz = parse_dt(fields.get("started", ""))
     if "detected_after_started" in checks:
         detected, d_tz = parse_dt(fields.get("detected", ""))

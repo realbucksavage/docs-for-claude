@@ -1,0 +1,39 @@
+{
+  "name": "runbook",
+  "title": "Runbook",
+  "description": "Step-by-step operating procedure for one service or alert: how to diagnose, fix, roll back, verify and escalate.",
+  "template": "runbook.md",
+  "title_pattern": "^Runbook: .+",
+  "header": {
+    "fields": [
+      { "name": "Service", "required": true },
+      { "name": "Owner team", "required": true },
+      { "name": "Environments", "required": true },
+      { "name": "Dashboards", "required": true },
+      { "name": "Last reviewed", "required": true, "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "hint": "YYYY-MM-DD" },
+      { "name": "Reviewed by", "required": true }
+    ]
+  },
+  "sections": [
+    { "heading": "Purpose", "required": true },
+    { "heading": "Prerequisites", "required": true },
+    {
+      "heading": "Alerts covered",
+      "required": true,
+      "table": { "columns": ["Alert", "Meaning", "Urgency", "Go to"], "min_rows": 1, "required_cells": ["Alert", "Meaning", "Urgency"] }
+    },
+    { "heading": "Diagnosis", "required": true, "ordered_list": true },
+    { "heading": "Remediation", "required": true, "ordered_list": true },
+    { "heading": "Rollback", "required": true, "ordered_list": true },
+    { "heading": "Verification", "required": true },
+    {
+      "heading": "Escalation",
+      "required": true,
+      "table": { "columns": ["Level", "Contact", "When"], "min_rows": 1, "required_cells": ["Level", "Contact", "When"] }
+    },
+    { "heading": "Related", "required": false }
+  ],
+  "checks": [
+    { "type": "max_age_days", "field": "Last reviewed", "days": 180, "level": "warning" }
+  ]
+}

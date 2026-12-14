@@ -1,0 +1,28 @@
+{
+  "name": "adr",
+  "title": "Architecture decision record",
+  "description": "One architecture decision: the context, the decision, the alternatives considered and the consequences. Numbered and never edited after acceptance; replaced by a new ADR instead.",
+  "template": "adr.md",
+  "title_pattern": "^ADR-\\d{4}: .+",
+  "header": {
+    "fields": [
+      { "name": "Status", "required": true, "enum": ["Proposed", "Accepted", "Rejected", "Deprecated", "Superseded"] },
+      { "name": "Date", "required": true, "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "hint": "YYYY-MM-DD" },
+      { "name": "Deciders", "required": true },
+      { "name": "Supersedes", "required": false, "pattern": "^(ADR-\\d{4}(, ADR-\\d{4})*|—|-)$", "hint": "ADR-NNNN, or —" },
+      { "name": "Superseded by", "required_unless": { "Status": ["Proposed", "Accepted", "Rejected", "Deprecated"] }, "pattern": "^(ADR-\\d{4}|—|-)$", "hint": "ADR-NNNN, or —" }
+    ]
+  },
+  "sections": [
+    { "heading": "Context", "required": true },
+    { "heading": "Decision", "required": true },
+    {
+      "heading": "Alternatives considered",
+      "required": true,
+      "table": { "columns": ["Option", "Pros", "Cons", "Why not chosen"], "min_rows": 1, "required_cells": ["Option", "Why not chosen"] }
+    },
+    { "heading": "Consequences", "required": true, "subsections": ["Positive", "Negative", "Follow-up work"] },
+    { "heading": "Related", "required": false }
+  ],
+  "checks": []
+}

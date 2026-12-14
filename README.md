@@ -1,6 +1,6 @@
 # docs-for-claude
 
-Claude Code plugin that writes documents in fixed formats (such as incident reports) and converts markdown documents to styled `.docx` and PDF files.
+Claude Code plugin that writes documents in fixed formats (incident reports, ADRs, runbooks, design docs, release notes) and converts markdown documents to styled `.docx` and PDF files.
 
 ## Contents
 
@@ -23,6 +23,30 @@ python3 skills/write-document/scripts/validate.py incident-report report.md
 Record of a production incident. Header: ID, severity (SEV1–SEV4), status, start/detect/resolve times, duration, services, lead, author, report status. Sections: Summary, Impact, Timeline, Root cause, Detection, Resolution, Action items, Lessons learned, Appendix (optional). The validator checks that the duration matches the start and resolve times.
 
 ![Incident report example, pages 1 and 2](https://raw.githubusercontent.com/realbucksavage/docs-for-claude/assets/formats/incident-report.png)
+
+### Architecture decision record (`adr`)
+
+One architecture decision, numbered `ADR-NNNN`. Header: status (Proposed, Accepted, Rejected, Deprecated, Superseded), date, deciders, supersedes, superseded by. Sections: Context, Decision, Alternatives considered (table of options, pros, cons and why not chosen), Consequences (positive, negative, follow-up work), Related (optional). `Superseded by` is required when the status is Superseded.
+
+![ADR example, pages 1 and 2](https://raw.githubusercontent.com/realbucksavage/docs-for-claude/assets/formats/adr.png)
+
+### Runbook (`runbook`)
+
+Operating procedure for one service or alert. Header: service, owner team, environments, dashboards, last reviewed, reviewed by. Sections: Purpose, Prerequisites, Alerts covered (table), Diagnosis, Remediation, Rollback (numbered steps), Verification, Escalation (table), Related (optional). The validator warns when the last review is more than 180 days old.
+
+![Runbook example, pages 1 and 2](https://raw.githubusercontent.com/realbucksavage/docs-for-claude/assets/formats/runbook.png)
+
+### Design doc (`design-doc`)
+
+Proposal for a system change, for review before building it. Header: authors, reviewers, status, created, last updated, tracking ticket. Sections: Summary, Background, Goals and non-goals, Proposed design, Alternatives considered (table), Risks (table of likelihood, impact and mitigation), Rollout, Open questions, Appendix (optional).
+
+![Design doc example, pages 1 and 2](https://raw.githubusercontent.com/realbucksavage/docs-for-claude/assets/formats/design-doc.png)
+
+### Release notes (`release-notes`)
+
+Changes in one release, for its users. Header: version, release date, release type (Major, Minor, Patch, Hotfix), previous version, audience. Sections: Highlights, New features, Changes, Fixes, Deprecations and removals (optional), Known issues, Upgrade steps. Breaking changes are marked `**Breaking:**`.
+
+![Release notes example, pages 1 and 2](https://raw.githubusercontent.com/realbucksavage/docs-for-claude/assets/formats/release-notes.png)
 
 ## Requirements
 
