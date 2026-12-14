@@ -202,7 +202,7 @@ def main():
         src = styles.add_style('Source Code', WD_STYLE_TYPE.PARAGRAPH)
     set_font(src, FONT_MONO, 8.5, color=INK)
     src.paragraph_format.space_before = Pt(0)
-    src.paragraph_format.space_after = Pt(0)
+    src.paragraph_format.space_after = Pt(6)
     src.paragraph_format.line_spacing = 1.0
     src.paragraph_format.left_indent = Cm(0.35)
     sPr = src.element.get_or_add_pPr()
