@@ -22,7 +22,7 @@ python3 skills/write-document/scripts/validate.py incident-report report.md
 
 Record of a production incident. Header: ID, severity (SEV1–SEV4), status, start/detect/resolve times, duration, services, lead, author, report status. Sections: Summary, Impact, Timeline, Root cause, Detection, Resolution, Action items, Lessons learned, Appendix (optional). The validator checks that the duration matches the start and resolve times.
 
-![Incident report example, pages 1 and 2](docs/formats/incident-report.png)
+![Incident report example, pages 1 and 2](https://raw.githubusercontent.com/realbucksavage/docs-for-claude/assets/formats/incident-report.png)
 
 ## Requirements
 
@@ -55,13 +55,22 @@ Colors, fonts and margins are in `skills/render-themed-docs/assets/tokens.json`.
    - every section from the `.json`, in order, each with a `<!-- -->` guidance comment and `{{placeholders}}`;
    - table separator rows whose dash counts set the column width ratios.
 4. Add a complete example `formats/examples/<name>.md` with realistic, invented data (no real names, customers or systems). It must pass `validate.py <name> formats/examples/<name>.md` with no errors or warnings.
-5. Run `python3 skills/write-document/scripts/snapshot.py <name>` to write `docs/formats/<name>.png` (needs pandoc, LibreOffice or typst, and PyMuPDF). Look at the image and fix layout problems in the template.
-6. Add a section for the format under [Document formats](#document-formats) with a one-paragraph summary and the snapshot, and add a note to the "Format notes" section of `skills/write-document/SKILL.md` for rules Claude must follow that the validator does not check.
+5. Run `python3 skills/write-document/scripts/snapshot.py <name>` to write `docs/formats/<name>.png` (needs pandoc, LibreOffice or typst, and PyMuPDF). Look at the image and fix layout problems in the template. `docs/formats/` is git-ignored: attach the image to the pull request description instead of committing it.
+6. Add a section for the format under [Document formats](#document-formats) with a one-paragraph summary and the snapshot link (`https://raw.githubusercontent.com/realbucksavage/docs-for-claude/assets/formats/<name>.png`), and add a note to the "Format notes" section of `skills/write-document/SKILL.md` for rules Claude must follow that the validator does not check.
 7. Add the document type's common names to the `description` in `skills/write-document/SKILL.md` so the skill is picked up for it.
 
 ### Changing the theme or renderer
 
-Theme changes go through `tokens.json` and `build_reference_docx.py`; see `skills/render-themed-docs/references/theme-spec.md`. After changing either, regenerate every snapshot with `snapshot.py` and include the new images in the same pull request.
+Theme changes go through `tokens.json` and `build_reference_docx.py`; see `skills/render-themed-docs/references/theme-spec.md`. After changing either, regenerate every snapshot with `snapshot.py` and attach the changed images to the pull request.
+
+### Snapshots
+
+README images are stored on the `assets` branch, which shares no history with `main`, so plugin installs do not download them. After a pull request that adds or changes a snapshot is merged, a maintainer regenerates it with `snapshot.py` and publishes it:
+
+```
+skills/write-document/scripts/publish_snapshots.sh [name ...]
+git push origin assets
+```
 
 ### Style
 
