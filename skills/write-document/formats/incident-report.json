@@ -1,0 +1,49 @@
+{
+  "name": "incident-report",
+  "title": "Incident report",
+  "description": "Record of a production incident: impact, timeline, root cause, resolution and follow-up actions. Written blameless.",
+  "template": "incident-report.md",
+  "title_pattern": "^Incident report: .+",
+  "header": {
+    "fields": [
+      { "name": "Incident ID", "required": true },
+      { "name": "Severity", "required": true, "enum": ["SEV1", "SEV2", "SEV3", "SEV4"] },
+      { "name": "Incident status", "required": true, "enum": ["Ongoing", "Mitigated", "Resolved"] },
+      { "name": "Started", "required": true, "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2} [A-Z][A-Za-z0-9+:-]*$", "hint": "YYYY-MM-DD HH:MM TZ, e.g. 2026-12-13 14:02 UTC" },
+      { "name": "Detected", "required": true, "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2} [A-Z][A-Za-z0-9+:-]*$", "hint": "YYYY-MM-DD HH:MM TZ" },
+      { "name": "Resolved", "required_unless": { "Incident status": ["Ongoing"] }, "pattern": "^(\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2} [A-Z][A-Za-z0-9+:-]*|—|-)$", "hint": "YYYY-MM-DD HH:MM TZ, or — while ongoing" },
+      { "name": "Duration", "required_unless": { "Incident status": ["Ongoing"] }, "pattern": "^((\\d+d ?)?(\\d+h ?)?(\\d+m)?|—|-)$", "hint": "e.g. 1h 23m" },
+      { "name": "Services affected", "required": true },
+      { "name": "Incident lead", "required": true },
+      { "name": "Report author", "required": true },
+      { "name": "Report status", "required": true, "enum": ["Draft", "In review", "Final"] },
+      { "name": "Last updated", "required": true, "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "hint": "YYYY-MM-DD" }
+    ]
+  },
+  "sections": [
+    { "heading": "Summary", "required": true },
+    { "heading": "Impact", "required": true },
+    {
+      "heading": "Timeline",
+      "required": true,
+      "table": { "columns": ["Time", "Event", "Source"], "min_rows": 3, "required_cells": ["Time", "Event"] }
+    },
+    { "heading": "Root cause", "required": true, "subsections": ["Contributing factors"] },
+    { "heading": "Detection", "required": true },
+    { "heading": "Resolution", "required": true },
+    {
+      "heading": "Action items",
+      "required": true,
+      "table": { "columns": ["Action", "Owner", "Due", "Ticket", "Priority"], "min_rows": 1, "required_cells": ["Action", "Owner", "Due", "Priority"] }
+    },
+    { "heading": "Lessons learned", "required": true, "subsections": ["What went well", "What went wrong", "Where we got lucky"] },
+    { "heading": "Appendix", "required": false }
+  ],
+  "checks": ["duration_matches", "detected_after_started"],
+  "severity_levels": {
+    "SEV1": "Full outage or data loss/exposure for most users, or a safety, legal or security impact. All hands until mitigated.",
+    "SEV2": "Major feature unavailable or badly degraded for many users, or a full outage of a non-critical service.",
+    "SEV3": "Partial degradation with a workaround, or impact limited to a small group of users.",
+    "SEV4": "Minor issue with no noticeable user impact, or a near miss worth recording."
+  }
+}
