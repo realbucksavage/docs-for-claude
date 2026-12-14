@@ -8,7 +8,7 @@
     {
       "name": "docs-for-claude",
       "source": "./",
-      "description": "Converts markdown documents to themed .docx and PDF files using pandoc and a bundled reference document."
+      "description": "Writes documents in fixed formats such as incident reports, and converts markdown documents to themed .docx and PDF files using pandoc."
     }
   ]
 }
